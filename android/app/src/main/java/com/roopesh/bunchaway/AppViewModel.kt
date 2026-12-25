@@ -11,6 +11,7 @@ import androidx.lifecycle.viewModelScope
 import com.roopesh.bunchaway.data.Api
 import com.roopesh.bunchaway.data.AuthService
 import com.roopesh.bunchaway.data.Backend
+import com.roopesh.bunchaway.data.Demo
 import com.roopesh.bunchaway.data.FreeDay
 import com.roopesh.bunchaway.data.FriendlyException
 import com.roopesh.bunchaway.data.Member
@@ -59,6 +60,7 @@ class AppViewModel : ViewModel() {
     // A reload that started before a change was made would undo it on screen, so it's dropped.
     private var changes = 0
     private var saving = 0
+    private var isDemo = false
 
     init {
         if (!Backend.isConfigured) {
@@ -66,6 +68,7 @@ class AppViewModel : ViewModel() {
         } else {
             viewModelScope.launch {
                 Backend.client.auth.sessionStatus.collect { status ->
+                    if (isDemo) return@collect
                     when (status) {
                         is SessionStatus.Authenticated -> {
                             val id = Backend.userId
@@ -85,6 +88,20 @@ class AppViewModel : ViewModel() {
                 }
             }
         }
+    }
+
+    /** Shows the sample trip, opened on [screen]. Debug builds only. */
+    var demoScreen by mutableStateOf<String?>(null)
+        private set
+
+    fun showDemo(screen: String) {
+        isDemo = true
+        userId = Demo.USER
+        name = "Ana"
+        trips = listOf(Demo.trip)
+        sums[Demo.trip.id] = Demo.sums
+        demoScreen = screen
+        access = Access.SignedIn
     }
 
     private fun clear() {
@@ -108,6 +125,7 @@ class AppViewModel : ViewModel() {
     // Loading
 
     suspend fun refresh(openTrip: String? = null) {
+        if (isDemo) return
         val before = changes
         try {
             val loaded = Api.trips()
@@ -249,7 +267,7 @@ class AppViewModel : ViewModel() {
 
     /** One thing at a time, with the button waiting for it. */
     private fun work(block: suspend () -> Unit) {
-        if (busy) return
+        if (busy || isDemo) return
         busy = true
         viewModelScope.launch {
             try {
@@ -267,9 +285,10 @@ class AppViewModel : ViewModel() {
 
     /** Shows [preview] at once, saves in the background, then loads what the server has. */
     private fun change(tripId: String, preview: (Trip) -> Trip = { it }, save: suspend () -> Unit) {
+        trips = trips?.map { if (it.id == tripId) preview(it) else it }
+        if (isDemo) return
         changes++
         saving++
-        trips = trips?.map { if (it.id == tripId) preview(it) else it }
         viewModelScope.launch {
             try {
                 save()

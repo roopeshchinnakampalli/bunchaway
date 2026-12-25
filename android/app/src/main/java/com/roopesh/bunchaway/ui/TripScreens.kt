@@ -121,7 +121,7 @@ private enum class Tab(val label: String, val icon: ImageVector) {
 
 @Composable
 fun TripScreen(app: AppViewModel, nav: NavHostController, trip: Trip) {
-    var tab by rememberSaveable { mutableStateOf(Tab.Trip) }
+    var tab by rememberSaveable { mutableStateOf(Tab.entries.firstOrNull { it.name.equals(app.demoScreen, ignoreCase = true) } ?: Tab.Trip) }
     val me = trip.me(app.userId) ?: return
     val sums = app.sums[trip.id] ?: TripSums()
     StatusBar(darkIcons = tab != Tab.Trip)

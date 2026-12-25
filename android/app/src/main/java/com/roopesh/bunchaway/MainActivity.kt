@@ -16,6 +16,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         if (savedInstanceState == null) readInvite(intent)
+        if (BuildConfig.DEBUG) intent.getStringExtra("demo")?.let(app::showDemo)
         setContent { BunchawayTheme { BunchawayApp(app) } }
     }
 

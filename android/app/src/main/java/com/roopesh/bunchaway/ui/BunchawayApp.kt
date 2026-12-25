@@ -57,6 +57,16 @@ private fun Screens(app: AppViewModel) {
         if (app.pendingCode != null) nav.navigate("join") { launchSingleTop = true }
     }
 
+    // For checking one screen at a time with the sample trip
+    LaunchedEffect(app.demoScreen) {
+        when (val screen = app.demoScreen) {
+            null, "trips" -> Unit
+            "create", "join", "account" -> nav.navigate(screen)
+            "people", "settle", "cost" -> nav.navigate("$screen/demo")
+            else -> nav.navigate("trip/demo")
+        }
+    }
+
     NavHost(nav, startDestination = "trips") {
         composable("trips") { TripsScreen(app, nav) }
         composable("account") { AccountScreen(app, nav) }
