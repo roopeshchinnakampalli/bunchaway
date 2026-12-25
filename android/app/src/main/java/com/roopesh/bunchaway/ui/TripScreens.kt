@@ -46,12 +46,13 @@ import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.Luggage
 import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.PersonAdd
-import androidx.compose.material.icons.rounded.Place
+import androidx.compose.material.icons.rounded.Place as PlaceIcon
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ModalBottomSheet
@@ -114,7 +115,7 @@ import java.util.Locale
 private enum class Tab(val label: String, val icon: ImageVector) {
     Trip("Trip", Icons.Rounded.Luggage),
     Dates("Dates", Icons.Rounded.CalendarMonth),
-    Place("Place", Icons.Rounded.Place),
+    Place("Place", Icons.Rounded.PlaceIcon),
     Costs("Costs", Icons.AutoMirrored.Rounded.ReceiptLong),
 }
 
