@@ -1,0 +1,2 @@
+// Shared settings. Your own values go in Secrets.xcconfig, which is never committed.
+#include? "Secrets.xcconfig"

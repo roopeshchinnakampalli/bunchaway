@@ -1,0 +1,72 @@
+# Makes Bunchaway.xcodeproj:  brew install xcodegen && xcodegen
+name: Bunchaway
+options:
+  bundleIdPrefix: com.roopesh
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+packages:
+  Supabase:
+    url: https://github.com/supabase/supabase-swift
+    from: 2.55.8
+targets:
+  Bunchaway:
+    type: application
+    platform: iOS
+    sources:
+      - path: Bunchaway
+        excludes:
+          - "Config/*.xcconfig"
+    configFiles:
+      Debug: Bunchaway/Config/App.xcconfig
+      Release: Bunchaway/Config/App.xcconfig
+    dependencies:
+      - package: Supabase
+    entitlements:
+      path: Bunchaway/Bunchaway.entitlements
+      properties:
+        com.apple.developer.applesignin: [Default]
+    info:
+      path: Bunchaway/Info.plist
+      properties:
+        CFBundleDisplayName: Bunchaway
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        SupabaseHost: $(SUPABASE_HOST)
+        SupabaseKey: $(SUPABASE_KEY)
+        CFBundleURLTypes:
+          - CFBundleURLName: com.roopesh.bunchaway
+            CFBundleURLSchemes: [bunchaway]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.roopesh.bunchaway
+        CODE_SIGN_STYLE: Automatic
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  BunchawayTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [BunchawayTests]
+    dependencies:
+      - target: Bunchaway
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+schemes:
+  Bunchaway:
+    build:
+      targets:
+        Bunchaway: all
+        BunchawayTests: [test]
+    run:
+      config: Debug
+    test:
+      targets: [BunchawayTests]

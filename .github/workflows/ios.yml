@@ -1,0 +1,51 @@
+name: iPhone
+
+on:
+  push:
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v5
+      - name: Make the Xcode project
+        run: brew install xcodegen && xcodegen
+      - name: Pick a simulator
+        run: |
+          xcodebuild -version
+          id=$(xcrun simctl list devices available --json | python3 -c "
+          import json, sys
+          found = [d for r, ds in json.load(sys.stdin)['devices'].items() if 'iOS-26' in r for d in ds if d['name'].startswith('iPhone')]
+          print(next((d for d in found if d['name'] == 'iPhone 17'), found[-1])['udid'])")
+          echo "SIM=$id" >> "$GITHUB_ENV"
+          xcrun simctl boot "$id"
+      - name: Build and test
+        run: |
+          set -o pipefail
+          xcodebuild test -project Bunchaway.xcodeproj -scheme Bunchaway -destination "id=$SIM" \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|warning: .*Bunchaway/|Test Case|TEST|BUILD|Executed" 
+      - name: Pictures of each screen, with the sample trip
+        run: |
+          xcrun simctl install "$SIM" build/Build/Products/Debug-iphonesimulator/Bunchaway.app
+          mkdir -p shots
+          for screen in welcome trips create people trip dates places costs cost settle account; do
+            demo=-demo; [ "$screen" = welcome ] && demo=
+            xcrun simctl launch --terminate-running-process "$SIM" com.roopesh.bunchaway $demo -screen "$screen"
+            sleep 5
+            xcrun simctl io "$SIM" screenshot "shots/$screen.png"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-screens
+          path: ios/shots
