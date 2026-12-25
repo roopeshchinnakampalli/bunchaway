@@ -1,0 +1,24 @@
+# Secrets never go in this repo: it is public
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.jks
+*.keystore
+*.mobileprovision
+local.properties
+keystore.properties
+google-services.json
+GoogleService-Info.plist
+Secrets.xcconfig
+
+# Builds and editors
+.DS_Store
+.gradle/
+.idea/
+build/
+DerivedData/
+xcuserdata/
+supabase/.temp/
+supabase/.branches/
