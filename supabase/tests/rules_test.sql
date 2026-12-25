@@ -99,14 +99,16 @@ select pg_temp.act(4); select pg_temp.refused(format($q$ select public.join_trip
 
 -- Deleting an account
 reset role;
-delete from auth.users where id = '00000000-0000-4000-8000-000000000001';
+set local role authenticated; select pg_temp.act(1); select public.delete_my_account(); reset role;
+select pg_temp.ok((select count(*) = 4 from auth.users) and (select count(*) = 4 from public.profiles), 'deleting an account removes only your own');
 select pg_temp.ok((select name = 'Former member' and left_at is not null and role = 'member' from public.trip_members where id = pg_temp.id('ana')), 'a deleted account becomes an anonymous former member');
 select pg_temp.ok((select role = 'organizer' from public.trip_members where id = pg_temp.id('maya')), 'the longest-standing member becomes organizer');
-delete from auth.users where id = '00000000-0000-4000-8000-000000000002';
+set local role authenticated; select pg_temp.act(2); select public.delete_my_account(); reset role;
 select pg_temp.ok((select count(*) = 0 from public.trips) and (select count(*) = 0 from public.costs), 'a trip with nobody left is deleted');
 
 -- Signed out
 select pg_temp.act(0); set local role anon;
 select pg_temp.refused($q$ select * from public.trips $q$, 'signed out: no trips');
 select pg_temp.refused($q$ select * from public.preview_trip('AAAAAA') $q$, 'signed out: no previews');
+select pg_temp.refused($q$ select public.delete_my_account() $q$, 'signed out: no account deletion');
 rollback;
