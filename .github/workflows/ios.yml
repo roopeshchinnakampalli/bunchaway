@@ -39,11 +39,19 @@ jobs:
         run: |
           xcrun simctl install "$SIM" build/Build/Products/Debug-iphonesimulator/Bunchaway.app
           mkdir -p shots
-          for screen in welcome trips create people trip dates places costs cost settle account; do
+          for screen in welcome trips create join people trip dates places costs cost settle account; do
             demo=-demo; [ "$screen" = welcome ] && demo=
             xcrun simctl launch --terminate-running-process "$SIM" com.roopesh.bunchaway $demo -screen "$screen"
             sleep 5
             xcrun simctl io "$SIM" screenshot "shots/$screen.png"
+            # A picture this small is a blank screen: say what the app is doing, then look again
+            if [ "$(stat -f%z "shots/$screen.png")" -lt 100000 ]; then
+              echo "BLANK $screen"
+              sample Bunchaway 2 2>/dev/null | grep -E "^ +[+!:| ]*[0-9]+ .*(Bunchaway|SwiftUI|AttributeGraph|dyld)" | head -60 || true
+              sleep 15
+              xcrun simctl io "$SIM" screenshot "shots/$screen.png"
+              echo "SIZE $screen $(stat -f%z "shots/$screen.png")"
+            fi
           done
       - name: Save the pictures to the iphone-screens branch
         working-directory: ios/shots

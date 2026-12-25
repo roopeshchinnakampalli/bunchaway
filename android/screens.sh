@@ -3,7 +3,7 @@
 set -e
 mkdir -p shots
 adb install -r app/build/outputs/apk/debug/app-debug.apk
-for screen in welcome trips create people trip dates place costs cost settle account; do
+for screen in welcome trips create join people trip dates place costs cost settle account; do
   adb shell am force-stop com.roopesh.bunchaway
   if [ "$screen" = welcome ]; then
     adb shell am start -W -n com.roopesh.bunchaway/.MainActivity

@@ -2,9 +2,11 @@ package com.roopesh.bunchaway.ui
 
 import androidx.annotation.DrawableRes
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.sp
 import com.roopesh.bunchaway.R
 
 val Lagoon = Color(0xFF006C89)
@@ -61,6 +63,10 @@ fun BunchawayTheme(content: @Composable () -> Unit) {
             surfaceContainerHighest = Fill,
             error = Danger,
         ),
+        // Material spaces letters out by default, which looks loose next to the tight headings
+        typography = Typography().run {
+            copy(bodyLarge = bodyLarge.copy(letterSpacing = 0.sp), bodyMedium = bodyMedium.copy(letterSpacing = 0.sp), bodySmall = bodySmall.copy(letterSpacing = 0.sp))
+        },
         content = content,
     )
 }

@@ -142,6 +142,7 @@ fun BigButton(
     color: Color = Lagoon,
     textColor: Color = Color.White,
     busy: Boolean = false,
+    @DrawableRes logo: Int? = null,
 ) {
     Button(
         onClick = onClick,
@@ -151,7 +152,10 @@ fun BigButton(
         colors = ButtonDefaults.buttonColors(color, textColor, color, textColor),
     ) {
         if (busy) CircularProgressIndicator(Modifier.size(22.dp), color = textColor, strokeWidth = 2.5.dp)
-        else Text(text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+        else {
+            if (logo != null) Image(painterResource(logo), null, Modifier.padding(end = 10.dp).size(20.dp))
+            Text(text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+        }
     }
 }
 

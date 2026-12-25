@@ -172,7 +172,7 @@ struct SmallButton: View {
     let action: () -> Void
 
     var body: some View {
-        Button(action: action) { Text(title).font(.subheadline.weight(.semibold)).padding(.horizontal, 4).frame(minHeight: 30) }
+        Button(action: action) { Text(title).font(.subheadline.weight(.semibold)).padding(.horizontal, 4).foregroundStyle(.white).frame(minHeight: 30) }
             .buttonStyle(.borderedProminent)
             .buttonBorderShape(.capsule)
     }

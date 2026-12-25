@@ -58,22 +58,31 @@ struct DatesView: View {
         picked = Day.string(Day.calendar.date(byAdding: .month, value: months, to: Day.date(month)) ?? .now)
     }
 
+    private enum Cell: Hashable, Identifiable {
+        case weekday(Int), blank(Int), day(Int)
+        var id: Self { self }
+    }
+
     private var calendar: some View {
         let first = Day.date(month)
         let count = Day.calendar.range(of: .day, in: .month, for: first)?.count ?? 30
         let blanks = (Day.calendar.component(.weekday, from: first) - Day.calendar.firstWeekday + 7) % 7
         let names = Day.calendar.shortStandaloneWeekdaySymbols
         let last = start.map { Day.adding(trip.nights, to: $0) }
+        // One list, so every cell has its own identity. A grid drops cells whose ids repeat.
+        let cells = (0..<7).map(Cell.weekday) + (0..<blanks).map(Cell.blank) + (0..<count).map(Cell.day)
         return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 7), spacing: 4) {
-            ForEach(0..<7, id: \.self) { i in
-                Text(names[(Day.calendar.firstWeekday - 1 + i) % 7]).font(.footnote).foregroundStyle(Color.muted)
+            ForEach(cells) { cell in
+                switch cell {
+                case .weekday(let i): Text(names[(Day.calendar.firstWeekday - 1 + i) % 7]).font(.footnote).foregroundStyle(Color.muted)
+                case .blank: Color.clear
+                case .day(let i): day(Day.adding(i, to: month), column: (blanks + i) % 7, last: last)
+                }
             }
-            ForEach(0..<blanks, id: \.self) { i in Color.clear.id("blank\(i)") }
-            ForEach(0..<count, id: \.self) { i in cell(Day.adding(i, to: month), column: (blanks + i) % 7, last: last) }
         }
     }
 
-    private func cell(_ day: String, column: Int, last: String?) -> some View {
+    private func day(_ day: String, column: Int, last: String?) -> some View {
         let inTrip = start != nil && last != nil && day >= start! && day <= last!
         let mine = me.isFree(day)
         let past = day < today

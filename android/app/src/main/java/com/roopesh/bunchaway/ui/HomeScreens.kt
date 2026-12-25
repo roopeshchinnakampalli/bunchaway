@@ -93,7 +93,7 @@ fun Welcome(app: AppViewModel) {
                 "Agree on dates, pick a place and split the costs with your friends.",
                 Modifier.padding(bottom = 14.dp), fontSize = 18.sp, lineHeight = 25.sp, color = Color.White,
             )
-            BigButton("Continue with Google", { app.signIn(context) }, color = Color.White, textColor = Ink, busy = app.busy)
+            BigButton("Continue with Google", { app.signIn(context) }, color = Color.White, textColor = Ink, busy = app.busy, logo = R.drawable.google_g)
             BigButton(
                 app.pendingCode?.let { "Invite code $it saved" } ?: "I have an invite code",
                 { askForCode = true }, color = Color.White.copy(alpha = 0.22f),
@@ -153,7 +153,7 @@ fun TripsScreen(app: AppViewModel, nav: NavHostController) {
                     }
                     else -> LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                         items(trips, key = { it.id }) { trip ->
-                            TripCard(app, trip, Modifier.fillParentMaxWidth(if (trips.size > 1) 0.82f else 0.9f)) { nav.navigate("trip/${trip.id}") }
+                            TripCard(app, trip, Modifier.fillParentMaxWidth(if (trips.size > 1) 0.88f else 1f)) { nav.navigate("trip/${trip.id}") }
                         }
                     }
                 }

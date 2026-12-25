@@ -91,6 +91,7 @@ struct TripsView: View {
                 }
                 .scrollTargetBehavior(.viewAligned)
                 .scrollIndicators(.hidden)
+                .scrollClipDisabled()
                 .contentMargins(.horizontal, 20, for: .scrollContent)
                 .padding(.vertical, 14)
             }
