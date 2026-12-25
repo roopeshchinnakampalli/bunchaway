@@ -9,7 +9,7 @@ An iPhone and Android app that helps a group of friends plan a trip: invite ever
 - `ios`: the iPhone app (SwiftUI, iOS 26 and later)
 - `android`: the Android app (Kotlin and Jetpack Compose, Android 9 and later)
 
-Every push builds and tests both apps on GitHub, and takes a picture of each screen with a made-up trip. The pictures are attached to each run under Actions.
+Every push builds and tests both apps on GitHub, and takes a picture of each screen with a made-up trip. The newest pictures are on the `iphone-screens` and `android-screens` branches.
 
 ## Build the iPhone app
 

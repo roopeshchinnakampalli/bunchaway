@@ -7,8 +7,9 @@ on:
       - ".github/workflows/ios.yml"
   workflow_dispatch:
 
+# Write access is only for saving the pictures
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -44,8 +45,10 @@ jobs:
             sleep 5
             xcrun simctl io "$SIM" screenshot "shots/$screen.png"
           done
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: iphone-screens
-          path: ios/shots
+      - name: Save the pictures to the iphone-screens branch
+        working-directory: ios/shots
+        run: |
+          git init -q -b iphone-screens
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Screens from ${{ github.sha }}"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" iphone-screens

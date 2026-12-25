@@ -7,8 +7,9 @@ on:
       - ".github/workflows/android.yml"
   workflow_dispatch:
 
+# Write access is only for saving the pictures
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -40,8 +41,10 @@ jobs:
           working-directory: android
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: sh ./screens.sh
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: android-screens
-          path: android/shots
+      - name: Save the pictures to the android-screens branch
+        working-directory: android/shots
+        run: |
+          git init -q -b android-screens
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Screens from ${{ github.sha }}"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" android-screens
