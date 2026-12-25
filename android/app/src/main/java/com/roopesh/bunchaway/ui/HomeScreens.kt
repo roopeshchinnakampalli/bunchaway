@@ -70,6 +70,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.roopesh.bunchaway.AppViewModel
 import com.roopesh.bunchaway.BuildConfig
+import com.roopesh.bunchaway.R
 import com.roopesh.bunchaway.data.Member
 import com.roopesh.bunchaway.data.Trip
 import com.roopesh.bunchaway.data.TripPreview

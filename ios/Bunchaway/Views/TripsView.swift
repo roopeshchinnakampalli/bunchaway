@@ -309,7 +309,7 @@ struct JoinView: View {
             .background {
                 ZStack { Picture(name: Cover.of(found?.cover ?? "camping").soft); Color(0x06263A).opacity(0.52) }.ignoresSafeArea()
             }
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close", systemImage: "xmark") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close", systemImage: "xmark") { dismiss() }.tint(.white) } }
         }
         .overlay(alignment: .top) { SheetNotice() }
         .onAppear {
