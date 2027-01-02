@@ -275,3 +275,6 @@ body{margin:0;background:var(--page)}
 .screen.broad{border-radius:36px}
 .glance{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px;padding:80px min(7cqw,104px);align-items:center;border-radius:44px;margin:128px 0}
 }
+/* App Store buttons */
+.open .row{justify-content:center;margin-top:0}
+.bye .btn{margin-top:8px}
