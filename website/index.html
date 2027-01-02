@@ -26,12 +26,18 @@
 <body>
 <div class="pg"><header class="wrap top"><a class="brand" href="/"><img src="/img/icon.png" width="42" height="42" alt="" style="width:42px;height:42px">Togetherwhere</a><nav class="nav" aria-label="Main"><a class="wide" href="#how">How it works</a><a class="wide" href="/assistants">AI assistants</a><a href="/help">Help</a></nav>
 </header>
-<main><section class="wrap open"><a class="new" href="/assistants">New: plan with your AI assistant</a>
-<h1>From “we&nbsp;should&nbsp;go” <br>to&nbsp;going</h1>
+<main><section class="wrap"><div class="hero"><svg class="ribbon big" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="edge" d="M-30 585C260 585 420 560 560 400S800 90 1030 150" vector-effect="non-scaling-stroke"/><path class="line" d="M-30 585C260 585 420 560 560 400S800 90 1030 150" vector-effect="non-scaling-stroke"/></svg>
+<div class="pitch">
+<h1>From “we&nbsp;should&nbsp;go” to&nbsp;going</h1>
 <p>Togetherwhere helps your friends agree on dates, pick a place and split the costs, so the trip in your group chat actually happens.</p>
-<div class="row"><a class="btn" href="https://apps.apple.com/app/togetherwhere/id6853258481">Get it on the App Store</a><a class="btn soft" href="#how">See how it works</a></div>
-<p class="soon">Free on iPhone. iPad and Android are coming.</p>
-</section>
+<div class="get"><a class="badge" href="https://apps.apple.com/app/togetherwhere/id6853258481"><img src="/img/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a>
+<p>Free for iPhone.<br>iPad and Android are coming.</p></div>
+<a class="down" href="#how">See how it works</a></div>
+<div class="trio"><svg class="ribbon small" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><path class="edge" d="M-40 210C60 210 110 60 210 60S330 150 420 150S540 20 650 30" vector-effect="non-scaling-stroke"/><path class="line" d="M-40 210C60 210 110 60 210 60S330 150 420 150S540 20 650 30" vector-effect="non-scaling-stroke"/></svg>
+<div class="screen"><picture><source srcset="/img/app-dark-dates.webp" media="(prefers-color-scheme: dark)"><img src="/img/app-dates.webp" width="780" height="1589" alt="Calendar for April 2027 with April 15 to 18 marked as the best match"></picture></div>
+<div class="screen"><picture><source srcset="/img/app-dark-trip.webp" media="(prefers-color-scheme: dark)"><img src="/img/app-trip.webp" width="780" height="1589" alt="The Spring getaway trip as one list: pick dates, pick a place, things to do and costs"></picture></div>
+<div class="screen"><picture><source srcset="/img/app-dark-places.webp" media="(prefers-color-scheme: dark)"><img src="/img/app-places.webp" width="780" height="1589" alt="Map with three places and their votes. Acadia has 3, Outer Banks 2 and Shenandoah 1"></picture></div>
+</div></div></section>
 <section class="wrap"><div class="talk"><ul class="chat" aria-label="A group chat">
 <li class="says mint"><img class="face" src="/img/maya.webp" width="44" height="44" alt=""><span class="bubble"><span class="sr">Maya: </span>We should all go somewhere this spring</span></li>
 <li class="says teal"><span class="face" aria-hidden="true">D</span><span class="bubble"><span class="sr">Dev: </span>Yes! I’m in</span></li>
@@ -43,6 +49,14 @@
 </ul>
 <div class="screen"><picture><source srcset="/img/app-dark-todayfull.webp" media="(prefers-color-scheme: dark)"><img src="/img/app-todayfull.webp" width="780" height="1589" alt="The Spring getaway trip in the app on April 15, with the next stop, times and confirmation numbers"></picture></div>
 </div></section>
+<section class="wrap" id="try"><div class="try"><div class="tell"><h2>Try it. When are you free?</h2>
+<p>Maya, Dev, Sofia and Mia have marked their days for the spring trip. Tap yours and watch the best match move.</p>
+<p class="result" id="result" aria-live="polite"><strong>Apr 15 to 18</strong> <span>3 of 5 are free the whole time</span></p></div>
+<div class="cal"><p class="month">April 2027</p>
+<ol class="week" aria-hidden="true"><li>Sun</li><li>Mon</li><li>Tue</li><li>Wed</li><li>Thu</li><li>Fri</li><li>Sat</li></ol>
+<ol class="days" id="days"><li><button type="button" class="day" data-day="11" data-free="Mia" aria-pressed="false"><b>11</b><span>1 free</span></button></li><li><button type="button" class="day" data-day="12" data-free="Maya" aria-pressed="false"><b>12</b><span>1 free</span></button></li><li><button type="button" class="day" data-day="13" data-free="Maya" aria-pressed="false"><b>13</b><span>1 free</span></button></li><li><button type="button" class="day" data-day="14" data-free="Sofia" aria-pressed="false"><b>14</b><span>1 free</span></button></li><li><button type="button" class="day best" data-day="15" data-free="Maya Dev Sofia Mia" aria-pressed="false"><b>15</b><span>4 free</span></button></li><li><button type="button" class="day best" data-day="16" data-free="Maya Dev Sofia Mia" aria-pressed="false"><b>16</b><span>4 free</span></button></li><li><button type="button" class="day best" data-day="17" data-free="Maya Dev Sofia Mia" aria-pressed="false"><b>17</b><span>4 free</span></button></li><li><button type="button" class="day best" data-day="18" data-free="Maya Dev Sofia" aria-pressed="false"><b>18</b><span>3 free</span></button></li><li><button type="button" class="day" data-day="19" data-free="Dev" aria-pressed="false"><b>19</b><span>1 free</span></button></li><li><button type="button" class="day" data-day="20" data-free="" aria-pressed="false"><b>20</b><span>0 free</span></button></li><li><button type="button" class="day" data-day="21" data-free="Sofia" aria-pressed="false"><b>21</b><span>1 free</span></button></li><li><button type="button" class="day" data-day="22" data-free="Maya" aria-pressed="false"><b>22</b><span>1 free</span></button></li><li><button type="button" class="day" data-day="23" data-free="Maya Mia" aria-pressed="false"><b>23</b><span>2 free</span></button></li><li><button type="button" class="day" data-day="24" data-free="Dev Mia" aria-pressed="false"><b>24</b><span>2 free</span></button></li></ol>
+<p class="key"><span class="dot you"></span>You’re free <span class="dot match"></span>Best match so far</p></div></div>
+</section>
 <section id="how"><div class="wrap lead"><h2>This time, somebody starts the trip</h2>
 <p>Follow five friends from the first message to the beach.</p></div>
 <div class="wrap story"><ol class="steps">
@@ -119,6 +133,20 @@
 <div class="pile"><img src="/img/widget-large.webp" width="720" height="737" loading="lazy" alt="Large widget for the Lake weekend trip: 161 days to go, Sofia owes you, check in to the cabin on Friday, June 11, and 4 ideas for things to do">
 <img src="/img/widget-android.webp" width="720" height="448" loading="lazy" alt="The widget on Android: Lake weekend, Lake Placid, June 11 to 13, 161 days to go, all set"></div></div>
 </section>
+<section class="wrap" id="store"><div class="listing"><img src="/img/icon.png" width="96" height="96" alt="">
+<div><h2>Togetherwhere is on the App Store</h2>
+<p>Get everyone on the same trip.</p>
+<ul class="facts"><li>Free</li><li>Travel</li><li>Ages 4+</li><li>iPhone, iOS 26 or later</li></ul></div>
+<a class="btn" href="https://apps.apple.com/app/togetherwhere/id6853258481">Get the app</a></div>
+<ul class="shots">
+<li><img src="/img/store-1.webp" width="560" height="1217" loading="lazy" alt="Plan the whole trip in one place. The trip’s list of steps in the app"></li>
+<li><img src="/img/store-2.webp" width="560" height="1217" loading="lazy" alt="Find dates that work for everyone. A calendar with the best match marked"></li>
+<li><img src="/img/store-3.webp" width="560" height="1217" loading="lazy" alt="Vote on where to go. Three places on a map with their votes"></li>
+<li><img src="/img/store-4.webp" width="560" height="1217" loading="lazy" alt="Can’t agree? Get three ideas. Three places suggested for the whole group"></li>
+<li><img src="/img/store-5.webp" width="560" height="1217" loading="lazy" alt="Split costs without the awkwardness. Who owes what for the shared costs"></li>
+<li><img src="/img/store-6.webp" width="560" height="1217" loading="lazy" alt="Know what’s next on the day. The next stop with its time and confirmation number"></li>
+</ul>
+</section>
 <section class="qs"><div class="wrap"><h2>Good to know before you go</h2>
 <div><details open><summary>Can I get it now?</summary>
 <p>Yes, on iPhone. <a href="https://apps.apple.com/app/togetherwhere/id6853258481">Get Togetherwhere on the App Store</a>. It’s free. The iPad and Android versions are being tested and come next.</p>
@@ -150,9 +178,10 @@
 </div>
 </section>
 </main>
-<footer class="wrap foot"><span class="muted">© 2026 Togetherwhere</span><nav aria-label="More"><a href="/join">I have an invite</a><a href="/assistants">AI assistants</a><a href="/help">Help</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav><p class="muted legal">iPhone, iPad, iPadOS and Apple Maps are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Android, Google Play and Gemini are trademarks of Google LLC. Other names belong to their owners.</p>
+<footer class="wrap foot"><span class="muted">© 2026 Togetherwhere</span><nav aria-label="More"><a href="/join">I have an invite</a><a href="/assistants">AI assistants</a><a href="/help">Help</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav><p class="muted legal">Apple, the Apple logo, iPhone, iPad, iPadOS and Apple Maps are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Android, Google Play and Gemini are trademarks of Google LLC. Other names belong to their owners.</p>
 </footer>
 </div>
 <script src="/home.js" defer></script>
+<script src="/try.js" defer></script>
 </body>
 </html>

@@ -278,3 +278,72 @@ body{margin:0;background:var(--page)}
 /* App Store buttons */
 .open .row{justify-content:center;margin-top:0}
 .bye .btn{margin-top:8px}
+
+/* Redesign, January 2027: the blue opening with Apple's badge, the store pictures, and the calendar to try */
+.hero{position:relative;overflow:hidden;margin-bottom:24px;background:#0B57C9;color:#FFFFFF;border-radius:40px;padding:44px 24px 0;display:grid;gap:40px}
+.pitch{display:flex;flex-direction:column;align-items:flex-start;gap:22px;position:relative;z-index:1;min-width:0}
+.hero h1{font-size:clamp(36px,10.6cqw,76px);line-height:.98;letter-spacing:-.045em}
+.pitch>p{font-size:clamp(19px,2.1cqw,23px);line-height:1.45;max-width:24em;color:#E3EDFC}
+.get{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:14px 14px 4px}
+.pg .badge{display:block;border-radius:10px}.badge img{width:168px;height:56px}
+.get p{font-size:16px;line-height:1.35;font-weight:600;color:#E3EDFC}
+.pg .hero .down{color:#FFFFFF;font-weight:700;padding:10px 0}
+.pg .hero :focus-visible{outline-color:#FFFFFF}
+.trio{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;margin:0 -70px;height:250px}
+.trio .screen{position:relative;border-radius:26px 26px 0 0;margin-top:44px;box-shadow:0 18px 40px rgb(3 24 60/.35)}
+.trio .screen:nth-of-type(2){margin-top:0}
+.ribbon{position:absolute;left:-10%;top:0;width:120%;height:100%;overflow:visible}
+.ribbon.big{display:none}
+.ribbon path{fill:none;stroke-linecap:round}
+.ribbon .edge{stroke:#FFFFFF;stroke-width:26}
+.ribbon .line{stroke:#FF5A3D;stroke-width:15}
+.shots{list-style:none;margin:0 -20px;padding:4px 20px 12px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px}
+.shots li{flex:none;width:min(62cqw,250px);scroll-snap-align:start}
+.shots img{width:100%;height:auto;border-radius:26px}
+.try{background:var(--panel);margin:104px -20px 0;padding:44px 0;display:grid;gap:36px}
+.try h2{font-size:clamp(38px,9.5cqw,64px);line-height:1.02;letter-spacing:-.035em}
+.try .tell{display:flex;flex-direction:column;gap:16px;padding:0 24px}
+.try .tell p{font-size:clamp(18px,2cqw,22px);line-height:1.45;max-width:24em}
+.pg .try .result{display:flex;flex-direction:column;gap:2px;margin-top:8px;padding:16px 20px;border-radius:22px;background:var(--page);align-self:flex-start}
+.result strong{font-size:26px;letter-spacing:-.02em;line-height:1.2}.pg .result span{font-size:17px;color:var(--muted)}
+.cal{background:var(--page);border-radius:26px;margin:0 6px;padding:22px 0 18px;display:flex;flex-direction:column;gap:12px}
+.cal .month{font-weight:700;font-size:20px;padding:0 16px}
+.week,.days{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px 0;text-align:center}
+.week{font-size:13px;font-weight:600;color:var(--muted)}
+.day{width:100%;min-height:64px;padding:6px 0;border:0;background:none;color:var(--ink);font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:0}
+.day b{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600}
+.day span{font-size:12px;line-height:1.2;color:var(--muted)}
+.day.best{background:var(--tint)}
+.days li:has(.best):not(:has(.best) + li) .day,.days li:nth-child(7n+1) .day.best{border-radius:18px 0 0 18px}
+.days li:has(.best):not(:has(+ li .best)) .day,.days li:nth-child(7n) .day.best{border-radius:0 18px 18px 0}
+.day.mine b{background:var(--chosen);color:#FFFFFF}
+.live .day{cursor:pointer}.live .day:hover b{box-shadow:inset 0 0 0 2px var(--chosen)}
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:14px;color:var(--muted);padding:0 16px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--chosen)}.dot.match{background:var(--tint);border-radius:5px;width:22px;margin-left:12px}
+@container (min-width:640px){
+.trio{margin:0 -20px;height:360px;gap:20px}
+.shots li{width:220px}
+.try{margin:104px 0 0;border-radius:40px;padding:44px 24px}.try .tell{padding:0}
+.cal{margin:0;border-radius:30px;padding:28px 24px 22px}.cal .month,.key{padding:0 8px}
+}
+@container (min-width:900px){
+.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;padding:72px 0 0 min(6cqw,88px);border-radius:44px;align-items:end}
+.pitch{padding-bottom:72px;gap:26px}
+.trio{margin:0 -120px 0 0;height:470px;gap:18px}
+.ribbon.small{display:none}.ribbon.big{display:block;left:0;width:100%}
+.trio .screen{border-radius:34px 34px 0 0;margin-top:70px}
+.try{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;padding:80px min(7cqw,104px);align-items:center;border-radius:44px}
+}
+@container (min-width:1100px){
+.shots{margin:0;padding:4px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;overflow:visible}
+.shots li{width:auto}
+}
+.listing{margin-top:104px;display:grid;gap:20px;justify-items:start;align-items:center}
+.listing>img{width:96px;height:96px;border-radius:22px}
+.listing h2{font-size:clamp(30px,6cqw,44px);line-height:1.05;letter-spacing:-.03em}
+.listing p{font-size:20px;color:var(--muted);margin-top:6px}
+.facts{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.facts li{background:var(--panel);border-radius:14px;padding:6px 14px;font-size:15px;font-weight:600}
+#store .shots{margin-top:28px;padding-bottom:12px}
+@container (min-width:900px){.listing{grid-template-columns:96px minmax(0,1fr) auto;gap:28px}}
+@container (min-width:1100px){#store .shots{margin-top:36px}}
